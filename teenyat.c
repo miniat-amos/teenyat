@@ -326,7 +326,7 @@ void tny_set_continue_bus_write_cb(teenyat *t, TNY_CONTINUE_WRITE_TO_BUS_FNPTR c
 	t->continue_bus_write = continue_bus_write ? continue_bus_write : default_continue_bus_write;
 }
 
-void tny_bus_pending(teenyat *t) {
+void tny_set_bus_pending(teenyat *t) {
 	if(t && t->bus_op) {
 		t->bus_pending = true;
 	}
@@ -481,7 +481,7 @@ void tny_clock(teenyat *t) {
 	}else if(t->bus_pending) {
 		/*
 		 * A peripheral LOD/STR is still in progress, so continue it instead of
-		 * fetching a new instruction. The continue callback calls tny_bus_pending()
+		 * fetching a new instruction. The continue callback calls tny_set_bus_pending()
 		 * if it needs more time.
 		 */
 		uint8_t op = t->bus_op;
@@ -621,7 +621,7 @@ void tny_clock(teenyat *t) {
 
 						tny_word data = {.u = 0};
 						uint16_t delay = 0;
-						/* the callback calls tny_bus_pending() to signal that it is still ongoing */
+						/* the callback calls tny_set_bus_pending() to signal that it is still ongoing */
 						t->bus_pending = false;
 						t->bus_op = TNY_OPCODE_LOD;
 						t->bus_reg = reg1;
@@ -719,7 +719,7 @@ void tny_clock(teenyat *t) {
 						t->delay_cycles += TNY_BUS_EXTERNAL_DELAY_ADJUST;
 
 						uint16_t delay = 0;
-						/* the callback calls tny_bus_pending() to signal that it is still ongoing */
+						/* the callback calls tny_set_bus_pending() to signal that it is still ongoing */
 						t->bus_pending = false;
 						t->bus_op = TNY_OPCODE_STR;
 						t->bus_addr = addr;

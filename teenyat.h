@@ -79,8 +79,8 @@ typedef void(*TNY_WRITE_TO_BUS_FNPTR)(teenyat *t, tny_uword addr, tny_word data,
  *
  * Called once per cycle (after any delay has expired) while a peripheral
  * LOD is still in progress, i.e. after the bus read callback or a
- * previous call to this callback used tny_bus_pending().  Call
- * tny_bus_pending() again if the access still isn't done or return without
+ * previous call to this callback used tny_set_bus_pending().  Call
+ * tny_set_bus_pending() again if the access still isn't done or return without
  * calling it to finish the access.  Once finished, the value placed in data
  * is stored in the LOD's destination register.
  * 
@@ -111,8 +111,8 @@ typedef void(*TNY_CONTINUE_READ_FROM_BUS_FNPTR)(teenyat *t, tny_uword addr, tny_
  *
  * Called once per cycle (after any delay has expired) while a peripheral
  * STR is still in progress, i.e. after the bus write callback or a
- * previous call to this callback used tny_bus_pending().  Call
- * tny_bus_pending() again if the access still isn't done or return without
+ * previous call to this callback used tny_set_bus_pending().  Call
+ * tny_set_bus_pending() again if the access still isn't done or return without
  * calling it to finish the access.
  * 
  * @param t
@@ -304,7 +304,7 @@ struct teenyat {
     alu_flags flags;
 	/**
 	 * True while a peripheral bus access (LOD/STR) is still in progress.
-	 * Set via tny_bus_pending(); bus_op says which kind of access it is.
+	 * Set via tny_set_bus_pending(); bus_op says which kind of access it is.
 	 */
 	bool bus_pending;
 	/**
@@ -682,7 +682,7 @@ void tny_set_continue_bus_write_cb(teenyat *t, TNY_CONTINUE_WRITE_TO_BUS_FNPTR c
  * @note
  *   A callback that returns without calling this ends the access
  */
-void tny_bus_pending(teenyat *t);
+void tny_set_bus_pending(teenyat *t);
 
 /**
  * @brief

@@ -346,7 +346,7 @@ void bus_write(teenyat *t, tny_uword addr, tny_word data, uint16_t */*delay*/)
                 /* Keep the STR in progress until the note has played */
                 note_end_time = std::chrono::steady_clock::now()
                               + std::chrono::milliseconds(buzzer_duration_ms);
-                tny_bus_pending(t);
+                tny_set_bus_pending(t);
             }
             break;
         case BUZZER_RIGHT_W_DURATION:
@@ -356,7 +356,7 @@ void bus_write(teenyat *t, tny_uword addr, tny_word data, uint16_t */*delay*/)
                 /* Keep the STR in progress until the note has played */
                 note_end_time = std::chrono::steady_clock::now()
                               + std::chrono::milliseconds(buzzer_duration_ms);
-                tny_bus_pending(t);
+                tny_set_bus_pending(t);
             }
             break;
         default:
@@ -374,7 +374,7 @@ void continue_bus_write(teenyat *t, tny_uword addr, uint16_t * /*delay*/)
                 buzzer_state[0] = 0;
                 play_sound(0,0);
             }else {
-                tny_bus_pending(t);
+                tny_set_bus_pending(t);
             }
             break;
         case BUZZER_RIGHT_W_DURATION:
@@ -382,7 +382,7 @@ void continue_bus_write(teenyat *t, tny_uword addr, uint16_t * /*delay*/)
                 buzzer_state[1] = 0;
                 play_sound(0,1);
             }else {
-                tny_bus_pending(t);
+                tny_set_bus_pending(t);
             }
             break;
         default:

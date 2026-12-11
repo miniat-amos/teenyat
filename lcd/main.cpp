@@ -311,7 +311,7 @@ static void key_wait(teenyat *t, tny_word *data)
     }
     else {
         /* Nothing happening so keep the LOD waiting */
-        tny_bus_pending(t);
+        tny_set_bus_pending(t);
     }
 }
 
