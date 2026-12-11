@@ -122,9 +122,9 @@
  *  BUZZER_DURATION:
  *      - 0xA012
  *      - read/write
- *      - length in milliseconds used by BUZZER_LEFT_NOTE / BUZZER_RIGHT_NOTE
+ *      - length in milliseconds used by BUZZER_LEFT_W_DURATION / BUZZER_RIGHT_W_DURATION
  *
- *  BUZZER_LEFT_NOTE:
+ *  BUZZER_LEFT_W_DURATION:
  *      - 0xA013
  *      - write only
  *      - same value format as BUZZER_LEFT (frequency, bit 15 = triangle wave)
@@ -133,10 +133,10 @@
  *        the note has finished playing.  A frequency of 0 is a rest.
  *      - with a duration of 0 it behaves like BUZZER_LEFT (no wait, no stop)
  *
- *  BUZZER_RIGHT_NOTE:
+ *  BUZZER_RIGHT_W_DURATION:
  *      - 0xA014
  *      - write only
- *      - same as BUZZER_LEFT_NOTE, but for the right buzzer
+ *      - same as BUZZER_LEFT_W_DURATION, but for the right buzzer
 */
 
 #define LCD_CURSOR 0xA000 
@@ -155,8 +155,8 @@
 #define BUZZER_LEFT 0xA010
 #define BUZZER_RIGHT 0xA011
 #define BUZZER_DURATION 0xA012
-#define BUZZER_LEFT_NOTE 0xA013
-#define BUZZER_RIGHT_NOTE 0xA014
+#define BUZZER_LEFT_W_DURATION 0xA013
+#define BUZZER_RIGHT_W_DURATION 0xA014
 #define FADER_LEFT 0xA020
 #define FADER_RIGHT 0xA021
 
@@ -339,7 +339,7 @@ void bus_write(teenyat *t, tny_uword addr, tny_word data, uint16_t */*delay*/)
         case BUZZER_DURATION:
             buzzer_duration_ms = data.u;
             break;
-        case BUZZER_LEFT_NOTE:
+        case BUZZER_LEFT_W_DURATION:
             buzzer_state[0] = data.u & 0x7FFF;
             play_sound(data.u,0);
             if(buzzer_duration_ms > 0) {
@@ -349,7 +349,7 @@ void bus_write(teenyat *t, tny_uword addr, tny_word data, uint16_t */*delay*/)
                 tny_bus_pending(t);
             }
             break;
-        case BUZZER_RIGHT_NOTE:
+        case BUZZER_RIGHT_W_DURATION:
             buzzer_state[1] = data.u & 0x7FFF;
             play_sound(data.u,1);
             if(buzzer_duration_ms > 0) {
@@ -369,7 +369,7 @@ void continue_bus_write(teenyat *t, tny_uword addr, uint16_t * /*delay*/)
     bool note_over = std::chrono::steady_clock::now() >= note_end_time;
 
     switch(addr){
-        case BUZZER_LEFT_NOTE:
+        case BUZZER_LEFT_W_DURATION:
             if(note_over) {
                 buzzer_state[0] = 0;
                 play_sound(0,0);
@@ -377,7 +377,7 @@ void continue_bus_write(teenyat *t, tny_uword addr, uint16_t * /*delay*/)
                 tny_bus_pending(t);
             }
             break;
-        case BUZZER_RIGHT_NOTE:
+        case BUZZER_RIGHT_W_DURATION:
             if(note_over) {
                 buzzer_state[1] = 0;
                 play_sound(0,1);

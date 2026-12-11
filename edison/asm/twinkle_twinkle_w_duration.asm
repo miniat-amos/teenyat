@@ -1,4 +1,4 @@
-; "Twinkle Twinkle Little Star" played with the BUZZER_RIGHT_NOTE register,
+; "Twinkle Twinkle Little Star" played with the BUZZER_RIGHT_W_DURATION register,
 ; which has a VARIABLE bus delay.
 ;
 ; Based on the arrangement in twinkle_twinkle.asm by John Pertell.
@@ -19,8 +19,8 @@
 .const BUZZER_LEFT          0xA010
 .const BUZZER_RIGHT         0xA011
 .const BUZZER_DURATION      0xA012
-.const BUZZER_LEFT_NOTE     0xA013
-.const BUZZER_RIGHT_NOTE    0xA014
+.const BUZZER_LEFT_W_DURATION     0xA013
+.const BUZZER_RIGHT_W_DURATION    0xA014
 
 ; Buzzer Note Constants
 .const SOUND_REST       0x0000  ; silence
@@ -81,7 +81,7 @@
     je !end                         ; length 0 = end of song
 
     str [BUZZER_DURATION], rD
-    str [BUZZER_RIGHT_NOTE], rA     ; plays the note; returns when it is done
+    str [BUZZER_RIGHT_W_DURATION], rA     ; plays the note; returns when it is done
 
     add rC, 2
     jmp !song_loop
