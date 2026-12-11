@@ -167,7 +167,7 @@ void port_change(teenyat *t, bool is_port_a, tny_word port);
 void continue_bus_write(teenyat *t, tny_uword addr, uint16_t *delay);
 
 /* State for BUZZER_*_NOTE: length of the next note and when the current one ends */
-static uint16_t buzzer_duration_ms = 0;
+static uint16_t buzzer_duration_ms = 500;  // play something at least
 static std::chrono::steady_clock::time_point note_end_time;
 
 int main(int argc, char* argv[])
