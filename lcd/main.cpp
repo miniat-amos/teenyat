@@ -296,10 +296,15 @@ static void key_wait(teenyat *t, tny_word *data)
 
     bool new_press    = keyboard_input_buffer[0] != 0;
     bool still_held   = last_key != 0 && tigrKeyHeld(window, last_key);
+    /* Have enough cycles passed for a "reapeat" to happen */
     bool repeat_ready = key_repeat_cycles != 0 && t->cycle_cnt - last_cycle >= key_repeat_cycles;
 
     if(new_press) {
-        /* A new key press */
+        /*
+         * A new key press, so identify this key (the oldest in the buffer)
+         * for the immediate next call to this function as the last key
+         * pressed.
+         */
         last_key = buffer_pop(keyboard_input_buffer, KEYBOARD_INPUT_BUFFER_SIZE);
         last_cycle = t->cycle_cnt;
         data->u = last_key;
