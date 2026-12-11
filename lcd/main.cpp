@@ -294,25 +294,25 @@ static void key_wait(teenyat *t, tny_word *data)
     static int last_key = 0;
     static uint64_t last_cycle = 0;
 
-    if(keyboard_input_buffer[0] != 0) {
+    bool new_press    = keyboard_input_buffer[0] != 0;
+    bool still_held   = last_key != 0 && tigrKeyHeld(window, last_key);
+    bool repeat_ready = key_repeat_cycles != 0 && t->cycle_cnt - last_cycle >= key_repeat_cycles;
+
+    if(new_press) {
+        /* A new key press */
         last_key = buffer_pop(keyboard_input_buffer, KEYBOARD_INPUT_BUFFER_SIZE);
         last_cycle = t->cycle_cnt;
         data->u = last_key;
-        return;
     }
-
-    if(last_key != 0 && !tigrKeyHeld(window, last_key)) {
-        last_key = 0;
-    }
-
-    if(key_repeat_cycles != 0 && last_key != 0 &&
-       t->cycle_cnt - last_cycle >= key_repeat_cycles) {
+    else if(still_held && repeat_ready) {
+        /* Same key has been held long enough so repeat it */
         last_cycle = t->cycle_cnt;
         data->u = last_key;
-        return;
     }
-
-    tny_bus_pending(t);
+    else {
+        /* Nothing happening so keep the LOD waiting */
+        tny_bus_pending(t);
+    }
 }
 
 void bus_write(teenyat * /*t*/, tny_uword addr, tny_word data, uint16_t * /*delay*/)
